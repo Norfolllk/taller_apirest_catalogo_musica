@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Album {
+  id        Int       @id @default(autoincrement())
+  titulo    String
+  artista   String
+  anio      Int
+  canciones Cancion[] // Un álbum tiene muchas canciones
+}
+
+model Cancion {
+  id       Int    @id @default(autoincrement())
+  titulo   String
+  duracion Int    // Duración en segundos (ej. 240)
+  albumId  Int    // Clave foránea obligatoria
+  // Relación de composición: al borrar el álbum se borran sus canciones
+  album    Album  @relation(fields: [albumId], references: [id], onDelete: Cascade)
+}
