@@ -12,6 +12,22 @@ export const getAlbumes = async (req: Request, res: Response) => {
   }
 };
 
+export const getAlbumId = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  try {
+    const album = await prisma.album.findUnique({
+      where: { id: Number(id) },
+    });
+    if (!album) {
+      return res.status(404).json({ error: "Album no encontrado con el id: " + id });
+    }
+    res.send(album);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al consultar el album" });
+  }
+};
+
 export const createAlbumes = async (req: Request, res: Response) => {
   const { titulo, artista, anio } = req.body;
   try {
