@@ -5,8 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "postinstall": "prisma skills sync || exit 0",
-    "dev": "nodemon src/index.ts"
+    "dev": "nodemon --exec node --env-file=.env --loader ts-node/esm src/index.ts"
   },
   "keywords": [],
   "author": "",
@@ -17,14 +16,22 @@
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "nodemon": "^3.1.14",
-    "prisma": "^8.0.0-rc.45",
+    "prisma": "^7.10.1",
     "ts-node": "^10.9.2",
-    "typescript": "^6.0.3"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "express": "^5.3.0",
     "pg": "^8.23.1"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Norfolllk/taller_apirest_catalogo_musica.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Norfolllk/taller_apirest_catalogo_musica/issues"
+  },
+  "homepage": "https://github.com/Norfolllk/taller_apirest_catalogo_musica#readme"
 }

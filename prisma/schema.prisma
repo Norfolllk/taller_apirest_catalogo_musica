@@ -20,6 +20,7 @@ model Cancion {
   titulo   String
   duracion Int    // Duración en segundos (ej. 240)
   albumId  Int    // Clave foránea obligatoria
-  // Relación de composición: al borrar el álbum se borran sus canciones
+
+  // Relación + borrado en cascada (onDelete: Cascade)
   album    Album  @relation(fields: [albumId], references: [id], onDelete: Cascade)
 }
